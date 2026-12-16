@@ -208,6 +208,7 @@ fn show_snackbar(sb: &SnackbarController, message: &str, duration_ms: u32) {
                 move || sb.dismiss()
             }),
         }),
+        on_finished: None,
         duration_ms,
         builder: Rc::new(move |dismissing: bool| {
             material3::Snackbar(
@@ -221,7 +222,7 @@ fn show_snackbar(sb: &SnackbarController, message: &str, duration_ms: u32) {
                 }),
                 Modifier::new()
                     .absolute()
-                    .offset(Some(Dp(16.0)), None, Some(Dp(16.0)), None),
+                    .offset_left(Dp(16.0)).offset_right(Dp(16.0)),
                 SnackbarConfig::default(),
                 dismissing,
             )

@@ -8,11 +8,11 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-repose-core = "0.30"
-repose-ui = "0.30"
-repose-platform = { version = "0.30" }
-repose-render-wgpu = "0.30"
-repose-material = "0.30"
+repose-core = "0.39"
+repose-ui = "0.39"
+repose-platform = { version = "0.39" }
+repose-render-wgpu = "0.39"
+repose-material = "0.39"
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
