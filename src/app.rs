@@ -109,6 +109,7 @@ fn make_theme() -> Theme {
             scrim: Color(0, 0, 0, 190),
             shadow: Color::BLACK,
             focus: Color::from_hex("#7DB7FF"),
+            ..Default::default()
         },
         typography: Typography {
             display_small: Sp(36.0),
@@ -132,6 +133,7 @@ fn make_theme() -> Theme {
             medium: Dp(18.0),
             large: Dp(24.0),
             extra_large: Dp(32.0),
+            ..Default::default()
         },
         focus: Color::from_hex("#7DB7FF"),
         scrollbar_track: Color(255, 255, 255, 10),
@@ -530,12 +532,13 @@ fn AddBookmarkForm(
             modifier: Modifier::new().fill_max_width(),
             enabled: true,
             color: th.surface_container,
-            content_color: th.on_surface,
+            content_color: Some(th.on_surface),
             shape_radius: Dp(18.0),
             tonal_elevation: Dp::ZERO,
             shadow_elevation: Dp::ZERO,
             border: Some((Dp(1.0), th.outline_variant)),
             interaction_source: None,
+            ..Default::default()
         },
         || {
             Column(
@@ -603,12 +606,13 @@ fn EmptyState() -> View {
             modifier: Modifier::new().fill_max_width(),
             enabled: true,
             color: th.surface_container_low,
-            content_color: th.on_surface,
+            content_color: Some(th.on_surface),
             shape_radius: Dp(18.0),
             tonal_elevation: Dp::ZERO,
             shadow_elevation: Dp::ZERO,
             border: Some((Dp(1.0), th.outline_variant)),
             interaction_source: None,
+            ..Default::default()
         },
         || {
             Column(
@@ -903,7 +907,7 @@ pub fn app(s: &mut Scheduler) -> View {
                 SurfaceConfig {
                     modifier: Modifier::new().fill_max_size().padding_values(padding),
                     color: th.background,
-                    content_color: th.on_background,
+                    content_color: Some(th.on_background),
                     ..Default::default()
                 },
                 || ScrollArea(Modifier::new().fill_max_size(), rs, page),
